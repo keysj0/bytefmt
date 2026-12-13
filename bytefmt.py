@@ -6,7 +6,7 @@ _UNITS = ("B", "KB", "MB", "GB", "TB")
 
 def format_bytes(size: int) -> str:
     if size < 0:
-        raise ValueError("字节数不能为负")
+        raise ValueError("byte count must be non-negative")
     value = float(size)
     index = 0
     while value >= 1024 and index < len(_UNITS) - 1:
@@ -21,7 +21,7 @@ def format_bytes(size: int) -> str:
 def parse_bytes(text: str) -> int:
     raw = (text or "").strip().replace(" ", "")
     if not raw:
-        raise ValueError("空字符串")
+        raise ValueError("input must not be empty")
     unit = "B"
     number = raw
     for name in sorted(_UNITS, key=len, reverse=True):
@@ -32,9 +32,9 @@ def parse_bytes(text: str) -> int:
     try:
         amount = float(number)
     except ValueError as exc:
-        raise ValueError(f"无法解析: {text}") from exc
+        raise ValueError(f"cannot parse value: {text}") from exc
     if amount < 0:
-        raise ValueError("字节数不能为负")
+        raise ValueError("byte count must be non-negative")
     power = _UNITS.index(unit)
     return int(amount * (1024**power))
 
@@ -77,7 +77,7 @@ def under_kb(text: str) -> bool:
 
 def sum_bytes(*texts: str) -> int:
     if not texts:
-        raise ValueError("没有字节数")
+        raise ValueError("values must not be empty")
     return sum(parse_bytes(text) for text in texts)
 
 
