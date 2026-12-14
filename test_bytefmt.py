@@ -1,6 +1,6 @@
 import unittest
 
-from bytefmt import at_least, at_least_kb, equal_bytes, format_bytes, gap_bytes, greater_than, is_bytes, lesser, over_mb, parse_bytes, sum_bytes, under_kb, zero_bytes, under_mb, exact_kb
+from bytefmt import at_least, at_least_kb, equal_bytes, format_bytes, gap_bytes, greater_than, is_bytes, lesser, over_mb, parse_bytes, sum_bytes, under_kb, zero_bytes, under_mb, exact_kb, over_kb
 
 
 class BytefmtTest(unittest.TestCase):
@@ -40,6 +40,9 @@ class BytefmtTest(unittest.TestCase):
 
         self.assertTrue(exact_kb("1 KB"))
         self.assertFalse(exact_kb("2 KB"))
+
+        self.assertTrue(over_kb("2 KB"))
+        self.assertFalse(over_kb("1 KB"))
 
 if __name__ == "__main__":
     unittest.main()
