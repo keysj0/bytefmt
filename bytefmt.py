@@ -93,3 +93,6 @@ def under_mb(text: str) -> bool:
 
 def exact_kb(text: str) -> bool:
     return parse_bytes(text) == 1024
+
+def over_kb(text: str) -> bool:
+    return parse_bytes(text) > 1024
